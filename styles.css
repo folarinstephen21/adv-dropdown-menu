@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+}
+
+.header {
+  background-color: #F3F3F3;
+  display: flex;
+  align-items: center;
+  justify-content: baseline;
+  padding: .5rem;
+  gap: 1rem;
+}
+
+.link {
+  background: none;
+  border: none;
+  text-decoration: none;
+  color: #777;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link:hover {
+  color: black;
+}
+
+.dropdown.active > .link, .link:hover{
+    color: black;
+}
+
+.dropdown{
+    position: relative;
+}
+
+.dropdown-menu{
+    position: absolute;
+    top: calc(100% + .25rem);
+    left: 0;
+    background-color: white;
+    padding: .75rem;
+    border-radius: .25rem;
+    box-shadow: 
+    2px 2px 5px rgba(0,0,0,0.3),
+    -2px -2px 5px rgba(255,255,255,0.5);
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease-in-out, transform 150ms ease-in-out;
+}
+
+.dropdown-menu.active{
+    opacity: 1;
+}
+
+.dropdown.active > .link + .dropdown-menu{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.information-grid{
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 2rem;
+}
+
+.dropdown-links{
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  margin-block-start: .85rem;
+}
+
+.login-form > input{
+  margin-block-end: .5rem;
+}
